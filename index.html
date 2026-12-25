@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b35a22">
 <title>晚班收班 Checklist</title>
 <meta name="description" content="青山南京三民晚班收班：邊做邊勾，一鍵複製交班訊息。">
 <meta property="og:type" content="website">
@@ -19,21 +20,21 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: one narrow column, phone-first; sticky progress bar; sections as quiet groups, the generated LINE message is the one framed object */
 :root{
-  --bg:#eef2ee; --surface:#ffffff; --fg:#1f2a24; --muted:#5e6e64; --line:#d5ded7;
-  --accent:#2f6b4a; --accent-soft:#dcebe1; --warn:#b4541a; --warn-soft:#f8e6d9;
+  --bg:#f5f2ee; --surface:#ffffff; --fg:#2a231d; --muted:#76695d; --line:#e3dcd3;
+  --accent:#b35a22; --accent-soft:#f6e4d6; --warn:#a33a2e; --warn-soft:#f6dedb;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:var(--sans);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141a16; --surface:#1d2520; --fg:#e4ebe6; --muted:#9aaba0; --line:#2f3a33;
-  --accent:#7cc39a; --accent-soft:#23382b; --warn:#f0a06a; --warn-soft:#3a271b; color-scheme:dark}}
+  --bg:#181614; --surface:#221f1c; --fg:#ece6df; --muted:#a3968a; --line:#36312c;
+  --accent:#e8945a; --accent-soft:#3a2a1e; --warn:#e57d6e; --warn-soft:#3a2220; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141a16; --surface:#1d2520; --fg:#e4ebe6; --muted:#9aaba0; --line:#2f3a33;
-  --accent:#7cc39a; --accent-soft:#23382b; --warn:#f0a06a; --warn-soft:#3a271b; color-scheme:dark}
+  --bg:#181614; --surface:#221f1c; --fg:#ece6df; --muted:#a3968a; --line:#36312c;
+  --accent:#e8945a; --accent-soft:#3a2a1e; --warn:#e57d6e; --warn-soft:#3a2220; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px;padding-block:8px 48px;display:flex;flex-direction:column;gap:22px}
@@ -203,41 +204,113 @@ main section{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){.cheer .cheer-card,.cheer.stormy .cheer-card{animation:none}}
 .pledge{margin:0;padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:.9rem;font-weight:700}
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* ===== 介面改版：跟早班中班頁同一套（分頁列固定、區塊可收合、分頁顯示剩餘數、底部進度可跳到下一項） ===== */
+body{line-height:1.5}
+main.wrap{gap:20px;padding-block:0 140px}
+header.top{display:grid;gap:12px;padding-top:16px}
+.titlerow{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.titlerow h1{font-size:clamp(1.3rem,5vw,1.55rem);font-weight:900;line-height:1.15;white-space:nowrap;letter-spacing:0;text-wrap:nowrap}
+.sync.status{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:.8rem;line-height:1.4}
+.shift{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields .full{grid-column:1/-1}
+.shift label.f{gap:4px;font-size:.8rem;letter-spacing:0;min-width:0}
+.shift input,.shift select{background-color:var(--bg);border:1px solid transparent;height:46px;border-radius:11px;padding:8px 12px;-webkit-appearance:none;appearance:none}
+.shift select,.shift select.missing{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.shift input.missing,.shift select.missing{background-color:var(--warn-soft);border-color:var(--warn)}
+.tabwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);margin-inline:-16px;padding:10px 16px;display:grid;gap:8px}
+.tabs{position:static;top:auto;border-radius:14px;padding:4px;gap:4px;box-shadow:0 8px 18px -14px rgba(0,0,0,.35)}
+.tabs button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;font-size:.95rem;font-weight:700;padding:6px 4px;color:var(--muted)}
+.tabs button.on{background:var(--accent);color:var(--surface)}
+.tabs em{font-style:normal;font-size:.72rem;line-height:1.5;min-width:20px;padding:0 6px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tabs em:empty{display:none}
+.tabs em.ok{background:none;padding:0;min-width:0}
+.tabs button.on em{background:var(--surface);color:var(--accent)}
+.tabs button.on em.ok{background:none;color:var(--surface)}
+.ice-alert{position:static;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:12px;padding:8px 12px;box-shadow:none}
+.ice-in{max-width:none;gap:8px}
+.ice-in span{font-size:.95rem}
+.ice-in button{min-height:34px;padding:4px 12px;border-radius:20px;background:var(--surface);color:var(--warn);border:1px solid var(--warn);font-size:.85rem}
+.ice-in button.x{background:transparent;color:var(--warn);border-color:transparent;font-weight:500}
+.tab{gap:20px}
+.tab section>h2,.tab section>.sec-head h2{font-size:1rem;font-weight:900;color:var(--fg);letter-spacing:0}
+.items,.rev,.ocard,.out{border-radius:16px}
+.item{padding:13px 14px;min-height:54px}
+.item input{width:24px;height:24px;border-radius:7px;margin:0;border-color:var(--line)}
+.item.done{background:var(--bg)}
+.item.done span{text-decoration:none;color:var(--muted)}
+@keyframes flash{0%,40%{background:var(--accent-soft)}100%{background:var(--surface)}}
+details.grp{margin-bottom:14px}
+details.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 2px 6px}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.gt{font-weight:900;font-size:1rem;display:flex;align-items:center;gap:10px;min-width:0}
+.gt::before{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none;transition:transform .15s}
+details.grp:not([open]) .gt::before{transform:rotate(-45deg)}
+details.grp:not([open]) .gt{color:var(--muted)}
+.ghr{display:flex;align-items:center;gap:6px;flex:none}
+.cnt{font-size:.8rem;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnt.full{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.ghost.all{border:1px solid var(--line);border-style:solid;background:var(--surface);color:var(--fg);border-radius:20px;padding:3px 10px;font-size:.85rem;font-weight:500;min-height:34px}
+.must .gt{color:var(--warn)}
+.must .cnt.full{background:var(--warn);border-color:var(--warn)}
+.must .item input{border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+.must .item input:checked{background:var(--warn);border-color:var(--warn)}
+.must button.ghost.all{color:var(--warn);border-color:var(--warn)}
+.pledge{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:11px 14px;font-size:.85rem;font-weight:500;line-height:1.55}
+.rev input,.inv input,.dl input,.xrow input,.ocard input,#extra{background:var(--bg);border-color:var(--line);border-radius:10px;min-height:42px}
+.inv label{border-radius:12px;padding:6px 6px 6px 14px}
+.out{border:1px solid var(--line)}
+button.ghost{border-radius:20px}
+main section,details.grp{scroll-margin-top:90px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);box-shadow:0 -10px 26px -18px rgba(0,0,0,.4);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.dock-in{max-width:528px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.prog{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;text-align:left;background:none;border:0;padding:6px 2px;margin:0;color:var(--fg);font-weight:700;font-size:.9rem;border-radius:10px;font-variant-numeric:tabular-nums}
+.prog:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#todoGo.prog{flex:1;background:none;border:0;color:var(--fg);padding:6px 2px}
+#todoText{color:var(--fg);font-weight:700}
+.prog .meter{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.nexthint{color:var(--accent);font-size:.82rem;font-weight:700;white-space:nowrap}
+.btn{border:0;background:var(--accent);color:var(--surface);font-weight:700;min-height:50px;padding:12px 18px;border-radius:14px;font-size:1rem;white-space:nowrap;flex:none}
+.btn.locked{background:var(--line);color:var(--muted)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:11;max-width:528px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.15);color:var(--fg);font-size:.9rem;min-height:0}
+.toast:empty{display:none}
+.toast.err{border-color:var(--warn);color:var(--warn)}
+@media (prefers-reduced-motion:reduce){.gt::before{transition:none}.prog .meter i{transition:none}}
 </style>
 
-<div class="ice-alert" id="iceAlert" hidden role="alert"><div class="ice-in"><span id="iceAlertText">17:00 該補冰塊了</span><button type="button" id="iceAlertDo">已補</button><button type="button" class="x" id="iceAlertX" aria-label="稍後提醒">稍後</button></div></div>
-<div class="bar"><div class="wrap" style="padding-block:0;gap:0">
-  <div class="bar-row"><h1>晚班收班 Checklist</h1><span class="bar-right"><span class="sync" id="syncState" hidden></span><span class="count" id="count">0/0</span></span></div>
-  <div class="track"><div class="fill" id="fill"></div></div>
 </div></div>
 
 <main class="wrap">
-  <section>
-    <div class="meta">
+  <header class="top">
+    <div class="titlerow"><h1>晚班收班 Checklist</h1><span class="sync status" id="syncState" hidden></span></div>
+    <div class="shift"><div class="fields">
       <label class="f full"><span>日期</span><input type="date" id="date"></label>
       <label class="f"><span>收班人員（填表）<span class="req">*</span></span><select id="who"></select></label>
       <label class="f"><span>搭班 <span class="req">*</span></span><select id="who2"></select></label>
-    </div>
-    <p class="note">日期自動帶入。忙的時候可以按「整區完成」，完成的區會自動收起。</p>
-  </section>
+    </div></div>
+  </header>
 
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-tab="check" id="tabBtnCheck">收班檢查 <span class="tab-n" id="tabCheckN"></span></button>
-    <button type="button" role="tab" data-tab="money" id="tabBtnMoney">營收交班</button>
+  <div class="tabwrap">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="check" id="tabBtnCheck">收班檢查<em id="tabCheckN"></em></button>
+      <button type="button" role="tab" data-tab="money" id="tabBtnMoney">營收交班<em id="tabMoneyN"></em></button>
+    </div>
+    <div class="ice-alert" id="iceAlert" hidden role="alert"><div class="ice-in"><span id="iceAlertText">17:00 該補冰塊了</span><button type="button" id="iceAlertDo">已補</button><button type="button" class="x" id="iceAlertX" aria-label="稍後提醒">稍後</button></div></div>
   </div>
 
   <div class="tab" id="tab-check">
   <section id="iceSec">
     <div class="sec-head"><h2>補冰塊</h2><button type="button" class="ghost sm" id="notifyBtn" hidden>開啟通知</button></div>
     <div class="items" id="iceList"></div>
-    <p class="note">時間到會跳出提醒（頁面要開著）。打勾會自動記下收班人員的名字和時間。</p>
+    <p class="note">時間到會在上方跳出提醒（頁面要開著）。打勾會自動記下收班人員和時間。</p>
   </section>
 
   <p class="pledge">若收班有缺失，責任是共同承擔。</p>
 
   <div id="lists"></div>
 
-    <button type="button" class="primary next-tab" data-go="money">下一步：營收交班 →</button>
   </div>
 
   <div class="tab" id="tab-money" hidden>
@@ -284,19 +357,19 @@ main section{scroll-margin-top:84px}
     <h2>交班訊息</h2>
     <div class="out">
       <pre id="msg"></pre>
-      <div class="btns"><button class="primary" id="copy">複製，貼到 LINE 群組</button></div>
-      <div class="toast" id="toast" role="status"></div>
     </div>
-    <p class="note">貼到群組就有時間和人名，等於電子留底。</p>
+    <p class="note">按下方「複製交班訊息」，貼到群組就有時間和人名，等於電子留底。</p>
   </section>
 
   <div class="btns"><button class="danger" id="reset">清空，開始新的一天</button></div>
   </div>
 </main>
 
-<div class="todo-bar" id="todoBar" hidden>
-  <div class="todo-in"><span id="todoText">還差 0 項沒勾</span><button type="button" id="todoGo">看看是哪項？</button></div>
-</div>
+<div class="dock" id="todoBar"><div class="dock-in">
+  <button type="button" class="prog" id="todoGo"><span id="todoText">0 / 0 完成</span><span class="nexthint" id="nexthint">下一項 ›</span><span class="meter"><i id="fill"></i></span></button>
+  <button type="button" class="btn" id="copy">營收交班 ›</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <div class="punish" id="punish" hidden role="dialog" aria-modal="true" aria-labelledby="punishTitle">
   <div class="punish-in">
@@ -402,12 +475,12 @@ save();
 
 // checklist
 const all=[];
-$("lists").innerHTML=LISTS.map((g,gi)=>`<section class="grp ${g.must?'must':''}" id="g${gi}" style="margin-bottom:22px"><div class="sec-head"><h2>${g.t}</h2><span class="sec-right"><span class="sec-count" id="gc${gi}">0 / 0</span><button type="button" class="all" data-g="${gi}">整區完成</button></span></div><div class="items">${
+$("lists").innerHTML=LISTS.map((g,gi)=>`<details class="grp ${g.must?'must':''}" id="g${gi}" open><summary><span class="gt">${g.t.replace(/^(\d+)\. /,"$1．")}</span><span class="ghr"><span class="cnt" id="gc${gi}">0 / 0</span><button type="button" class="ghost all" data-g="${gi}">整區完成</button></span></summary><div class="items">${
  g.items.map((it,ii)=>{const id=`c${gi}_${ii}`;all.push({id,g:gi,opt:it[2]==="opt",name:g.must?"關"+it[0]:it[0]});
   return `<label class="item" for="${id}"><input type="checkbox" id="${id}"><span>${it[0]}${it[2]==="opt"?` <em class="opt">選填</em>`:""}${it[1]?`<small>${it[1]}</small>`:""}</span></label>`}).join("")
-}</div><button type="button" class="open" data-g="${gi}" hidden></button></section>`).join("");
+}</div></details>`).join("");
 const need=all.filter(a=>!a.opt);
-document.querySelectorAll("button.all").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("button.all").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();
  const items=all.filter(a=>a.g==b.dataset.g);const on=!items.every(a=>$(a.id).checked);
  items.forEach(a=>{$(a.id).checked=on;st[a.id]=on});$("g"+b.dataset.g).classList.remove("show");save();render();
  if(on){buzz();setTimeout(()=>goNext(+b.dataset.g),300)}
@@ -415,7 +488,8 @@ document.querySelectorAll("button.all").forEach(b=>b.onclick=()=>{
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 function goNext(g){
- const next=$("g"+(g+1))||$("lists").nextElementSibling;
+ const next=$("g"+(g+1));
+ if(next&&next.tagName==="DETAILS")next.open=true;
  if(next)next.scrollIntoView({behavior:calm()?"auto":"smooth",block:"start"});
 }
 $("lists").addEventListener("change",e=>{
@@ -425,7 +499,7 @@ $("lists").addEventListener("change",e=>{
  if(a&&all.filter(x=>x.g===a.g&&!x.opt).every(x=>$(x.id).checked))setTimeout(()=>goNext(a.g),350);
 });
 $("todoGo").onclick=()=>{
- const a=need.find(x=>!$(x.id).checked);if(!a)return;
+ const a=need.find(x=>!$(x.id).checked);if(!a){showTab("money",true);return}
  const row=$(a.id).closest(".item");reveal(row);
  row.scrollIntoView({behavior:calm()?"auto":"smooth",block:"center"});
  row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash");
@@ -496,16 +570,17 @@ function brewList(){
 
 // ===== 分頁 =====
 const TABKEY="closing-tab";
+let curTab="check";
 function showTab(t,scroll){
  ["check","money"].forEach(n=>{$("tab-"+n).hidden=n!==t;const b=document.querySelector(`.tabs [data-tab="${n}"]`);b.setAttribute("aria-selected",n===t);b.classList.toggle("on",n===t)});
- $("todoBar").classList.toggle("off",t!=="check");
+ curTab=t;try{updateCopyBtn()}catch(e){}
  try{localStorage.setItem(TABKEY,t)}catch(e){}
- if(scroll){const tb=document.querySelector(".tabs"),bar=document.querySelector(".bar");const y=$("tab-"+t).getBoundingClientRect().top+scrollY-bar.offsetHeight-tb.offsetHeight-16;if(scrollY>y)scrollTo({top:Math.max(0,y)})}
+ if(scroll){const tw=document.querySelector(".tabwrap");const y=$("tab-"+t).getBoundingClientRect().top+scrollY-tw.offsetHeight-8;if(scrollY>y)scrollTo({top:Math.max(0,y)})}
 }
 document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab,true));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go,true));
 const tabOf=el=>el&&el.closest(".tab")?el.closest(".tab").id.slice(4):null;
-const reveal=el=>{const t=tabOf(el);if(t&&$("tab-"+t).hidden)showTab(t,false)};
+const reveal=el=>{const t=tabOf(el);if(t&&$("tab-"+t).hidden)showTab(t,false);const d=el&&el.closest?el.closest("details"):null;if(d&&!d.open)d.open=true};
 {let t0="check";try{t0=localStorage.getItem(TABKEY)||"check"}catch(e){}showTab(t0==="money"?"money":"check",false)}
 
 // ===== 補冰塊 =====
@@ -546,22 +621,37 @@ setTimeout(checkIce,800);
 try{if("Notification" in window&&Notification.permission==="default"){const nb=$("notifyBtn");nb.hidden=false;
  nb.onclick=()=>{Notification.requestPermission().then(p=>{nb.hidden=true})}}}catch(e){}
 
+// 營收頁還差幾格要填（不改畫面，只算數量）
+function missingCount(){
+ let n=0;if(!$("who").value)n++;if(!$("who2").value||$("who2").value===$("who").value)n++;
+ Object.keys(REVN).forEach(id=>{const v=$(id).value.replace(/[,\s$]/g,"");if(v===""||isNaN(+v))n++});
+ invIds.forEach(id=>{if(num(id)===null)n++});
+ try{if(tb.pending.length)n++}catch(e){}
+ return n;
+}
+function updateCopyBtn(){
+ const b=$("copy");if(!b)return;
+ if(curTab==="check"){b.textContent="營收交班 ›";b.classList.remove("locked");return}
+ const locked=missingCount()>0;b.classList.toggle("locked",locked);b.textContent=locked?"🔒 複製交班訊息":"複製交班訊息";
+}
+
 function render(){
  const done=need.filter(a=>$(a.id).checked);
  all.forEach(a=>$(a.id).closest(".item").classList.toggle("done",$(a.id).checked));
  LISTS.forEach((g,gi)=>{
-  const sec=$("g"+gi),ok=all.filter(a=>a.g==gi&&!a.opt).every(a=>$(a.id).checked),show=sec.classList.contains("show");
+  const sec=$("g"+gi),ok=all.filter(a=>a.g==gi&&!a.opt).every(a=>$(a.id).checked);
   {const req=all.filter(a=>a.g==gi&&!a.opt),d=req.filter(a=>$(a.id).checked).length,gc=$("gc"+gi);gc.textContent=`${d} / ${req.length}`;gc.classList.toggle("full",d===req.length)}
-  sec.classList.toggle("collapsed",ok&&!show);
-  const ob=sec.querySelector(".open");ob.hidden=!ok;ob.textContent=show?"收起":"✓ 這區已完成，點此查看";
+  {const was=sec.dataset.ok;sec.dataset.ok=ok?"1":"0";if(ok&&was!=="1")sec.open=false;else if(!ok&&was==="1")sec.open=true}
   sec.querySelector(".all").textContent=ok?"取消勾選":(g.must?"全部已關":"整區完成");
  });
  drawIce();
- $("count").textContent=`${done.length}/${need.length}`;
- $("tabCheckN").textContent=`${done.length}/${need.length}`;
  const remain=need.length-done.length;
- $("todoBar").hidden=remain===0;$("todoText").textContent=`還差 ${remain} 項沒勾`;
+ $("todoText").textContent=`${done.length} / ${need.length} 完成`;
  $("fill").style.width=(done.length/need.length*100)+"%";
+ $("nexthint").textContent=remain?"下一項 ›":"全部完成 ✓";
+ $("tabCheckN").textContent=remain?remain:"✓";$("tabCheckN").classList.toggle("ok",!remain);
+ {const mm=missingCount();$("tabMoneyN").textContent=mm?mm:"✓";$("tabMoneyN").classList.toggle("ok",!mm)}
+ updateCopyBtn();
 
  const t=autoType;
  brewList();
@@ -633,6 +723,7 @@ async function tbFetch(){
 render();
 tbFetch();setInterval(tbFetch,60e3);
 $("date").addEventListener("input",tbFetch);
+document.addEventListener("input",()=>{try{updateCopyBtn()}catch(e){}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")tbFetch()});
 
 // ===== 雙人同步（Firebase Realtime Database）=====
@@ -759,6 +850,9 @@ $("copy").onclick=()=>{
  if(done){okMsg();return}
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(okMsg).catch(selectMsg);else selectMsg();
 };
+{const doCopy=$("copy").onclick;$("copy").onclick=e=>{if(curTab==="check"){showTab("money",true);return}doCopy(e)}}
+// 提示訊息幾秒後自動收起
+{let tt=null;new MutationObserver(()=>{clearTimeout(tt);const ts=$("toast");if(ts.textContent.trim())tt=setTimeout(()=>{ts.textContent="";ts.className="toast"},ts.classList.contains("err")?9000:4500)}).observe($("toast"),{childList:true,characterData:true,subtree:true})}
 // 動畫和聲音同步：每次都讓動畫從第一格重新開始
 const animBlob={};
 ["cheerCat","cheerSad"].forEach(id=>{try{fetch($(id).getAttribute("src")).then(r=>r.ok?r.blob():null).then(b=>{if(b)animBlob[id]=b}).catch(()=>{})}catch(e){}});
@@ -849,7 +943,7 @@ function confetti(){
  document.body.appendChild(c);
  const ctx=c.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);
  const W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.scale(dpr,dpr);
- const cols=["#2f6b4a","#7cc39a","#f2b33d","#e8735a","#5aa9e6","#f5d0e0","#ffffff"];
+ const cols=["#b35a22","#e8945a","#f2b33d","#e8735a","#5aa9e6","#f5d0e0","#ffffff"];
  const P=[];
  const burst=(x,dir)=>{for(let i=0;i<70;i++){const a=(-90+dir*(15+Math.random()*35))*Math.PI/180,s=9+Math.random()*9;
   P.push({x,y:H,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],t:0})}};
